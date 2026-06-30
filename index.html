@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE COMMANDER PANEL</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 10px;
+            margin: 0;
+            user-select: none;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #00ff00;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin-top: 0;
+        }
+
+        .rights {
+            text-align: center;
+            font-size: 14px;
+            color: #ff0055;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px #ff0055;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background-color: #1a1a1a;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            font-size: 16px;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        .btn-attack {
+            width: 100%;
+            background-color: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff0000;
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-attack:hover {
+            background-color: #cc0000;
+            box-shadow: 0 0 25px #ff0000;
+        }
+
+        #terminal-box {
+            display: none;
+            margin-top: 20px;
+            border: 1px solid #00ff00;
+            background: #000;
+            padding: 15px;
+            height: 250px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .line { margin: 4px 0; }
+        .danger { color: #ff3333; animation: blink 1s infinite; }
+        .success { color: #00ffff; }
+
+        #progress-container {
+            display: none;
+            width: 100%;
+            background-color: #222;
+            border: 1px solid #00ff00;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        #progress-bar {
+            width: 0%;
+            height: 20px;
+            background-color: #00ff00;
+            text-align: center;
+            line-height: 20px;
+            color: #000;
+            font-weight: bold;
+            transition: width 0.1s;
+        }
+
+        #scare-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000;
+            z-index: 99999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 15px solid #ff0000;
+            box-sizing: border-box;
+            padding: 20px;
+        }
+
+        #scare-box {
+            text-align: center;
+            max-width: 500px;
+        }
+
+        #scare-box h2 {
+            color: #ff0000;
+            font-size: 35px;
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-panel">
+        <h1>نظام الاختراق المتقدم v4.0</h1>
+        <div class="rights">❖ محفوظ بحقوق القائد ❖</div>
+
+        <div class="form-group">
+            <label>رقم هاتف الضحية:</label>
+            <input type="tel" id="victim-phone" placeholder="01xxxxxxxxx" required>
+        </div>
+
+        <div class="form-group">
+            <label>نوع الاتصال والثغرة:</label>
+            <select id="exploit-type">
+                <option value="SS7 Exploit">ثغرة تفجير الشبكة SS7 Bypass</option>
+                <option value="Metasploit Payload">حقن سيرفر ميتاسبلويت الخفي</option>
+                <option value="Zero-Day Remote Code">ثغرة Zero-Day عن بُعد</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>عدد الاسبامات (الرسائل المزعجة):</label>
+            <select id="spam-count">
+                <option value="50">50 رسالة/ثانية</option>
+                <option value="500">500 رسالة/ثانية (تجميد الشاشة)</option>
+                <option value="1500">1500 رسالة/ثانية (إسقاط الشبكة)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>العملية المطلوبة تنفيذها:</label>
+            <select id="action-type">
+                <option value="سحب الصور والملفات الشخصية كاملة">سحب الصور والملفات الشخصية</option>
+                <option value="سحب داتا الحسابات والواتساب">سحب داتا الحسابات والواتساب</option>
+                <option value="تطيير وحظر الرقم نهائياً من الشبكات">تطيير وحظر الرقم نهائياً</option>
+                <option value="تدمير اللوحة الأم وفورمات الجهاز">تدمير اللوحة الأم وفورمات الجهاز</option>
+            </select>
+        </div>
+
+        <button class="btn-attack" onclick="launchAttack()">إطلاق الهجوم الفتاك ⚡</button>
+
+        <div id="progress-container"><div id="progress-bar">0%</div></div>
+        <div id="terminal-box"></div>
+    </div>
+
+    <div id="scare-screen">
+        <div id="scare-box">
+            <h2>⚠️ تـم اخـتـراق جـهـازك بالـكـامـل! ⚠️</h2>
+            <p style="color: #fff; font-size: 18px; margin: 20px 0;">
+                جاري الآن تنفيذ عملية: <span id="target-action" style="color: #ff0055; font-weight: bold;"></span> <br>
+                على الرقم: <span id="target-phone" style="color: #00ffff;"></span>
+            </p>
+            <div style="font-size: 40px; color: #ff0000; font-weight: bold; margin: 20px 0;" id="countdown">10</div>
+            <p class="danger">تحذير: تم قفل جدار الحماية، محاولة إغلاق الصفحة ستؤدي لتلف الذاكرة الداخلية فوراً!</p>
+        </div>
+    </div>
+
+    <audio id="click-sound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3" preload="auto"></audio>
+    <audio id="process-sound" src="https://www.soundjay.com/mechanic/sounds/gear-clicks-1.mp3" preload="auto" loop></audio>
+    <audio id="alarm-sound" src="https://www.soundjay.com/buttons/sounds/alarm-clock-01.mp3" preload="auto" loop></audio>
+
+    <script>
+        const clickSound = document.getElementById('click-sound');
+        const processSound = document.getElementById('process-sound');
+        const alarmSound = document.getElementById('alarm-sound');
+
+        function launchAttack() {
+            const phone = document.getElementById('victim-phone').value;
+            const exploit = document.getElementById('exploit-type').value;
+            const spam = document.getElementById('spam-count').value;
+            const action = document.getElementById('action-type').value;
+
+            if(!phone) {
+                alert("برجاء إدخال رقم الهدف أولاً لبدء العملية.");
+                return;
+            }
+
+            clickSound.play().catch(e => {});
+            processSound.play().catch(e => {});
+
+            document.getElementById('progress-container').style.display = 'block';
+            const terminal = document.getElementById('terminal-box');
+            terminal.style.display = 'block';
+
+            const logs = [
+                `[+] البدء في استغلال ${exploit}...`,
+                `[+] توجيه الاتصال إلى الرقم: ${phone}`,
+                `[+] فتح بورتات الحقن العشوائية...`,
+                `[+] تفعيل نظام الاسبام بمعدل: ${spam}`,
+                `[INFO] تجاوز حماية نظام التشغيل بنجاح.`,
+                `[+] جاري التحضير لعملية: [${action}]`,
+                `[WARNING] جدار حماية الجهاز المستهدف يحاول المقاومة...`,
+                `[+] تم تخطي جدار الحماية بنجاح!`,
+                `[+] سحب مفاتيح التشفير وجاري تجهيز الصدمة...`
+            ];
+
+            let logIndex = 0;
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                if (progress < 100) {
+                    progress += 2;
+                    document.getElementById('progress-bar').style.width = progress + '%';
+                    document.getElementById('progress-bar').innerText = progress + '%';
+
+                    if (progress % 12 === 0 && logIndex < logs.length) {
+                        let newLine = document.createElement('div');
+                        newLine.className = 'line';
+                        if(logs[logIndex].includes('WARNING')) newLine.className += ' danger';
+                        if(logs[logIndex].includes('SUCCESS') || logs[logIndex].includes('بنجاح')) newLine.className += ' success';
+                        
+                        newLine.innerText = logs[logIndex];
+                        terminal.appendChild(newLine);
+                        terminal.scrollTop = terminal.scrollHeight;
+                        logIndex++;
+                    }
+                } else {
+                    clearInterval(interval);
+                    processSound.pause();
+                    triggerScare(phone, action);
+                }
+            }, 100);
+        }
+
+        function triggerScare(phone, action) {
+            alarmSound.play().catch(e => {});
+            
+            document.getElementById('target-phone').innerText = phone;
+            document.getElementById('target-action').innerText = action;
+            document.getElementById('scare-screen').style.display = 'flex';
+
+            let timer = 10;
+            const countdownEl = document.getElementById('countdown');
+
+            const scareInterval = setInterval(() => {
+                timer--;
+                countdownEl.innerText = timer;
+
+                if(timer <= 0) {
+                    clearInterval(scareInterval);
+                    alarmSound.pause();
+                    
+                    document.getElementById('scare-box').innerHTML = `
+                        <h2 style="color: #00ff00; animation: none;">تمت العملية بنجاح 🔥</h2>
+                        <p style="font-size: 20px; color: #fff; line-height: 1.6;">
+                            تم إنهاء النظام وتأمين البيانات المشفرة.<br>
+                            لا توجد عمليات إضافية معلقة حالياً.<br>
+                            <span style="color: #00ff00; font-weight: bold;">محفوظ بحقوق القائد</span>
+                        </p>
+                        <button onclick="location.reload()" style="padding: 12px 25px; background: #00ff00; border: none; font-weight: bold; cursor: pointer; margin-top: 20px; border-radius: 5px;">إعادة تشغيل اللوحة 🔄</button>
+                    `;
+                    document.getElementById('scare-screen').style.backgroundColor = "#0d0d0d";
+                    document.getElementById('scare-screen').style.borderColor = "#00ff00";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
